@@ -3,6 +3,10 @@
 All notable changes to the campaign-template. Commit hashes are given in
 parentheses.
 
+## 2026-11-16
+
+- The template is licensed under the AGPL-3.0 and carries the texts of the licences a campaign can choose.
+
 ## 2026-11-10
 
 - The README and config.example.yaml describe the current pre-tasks and settings.

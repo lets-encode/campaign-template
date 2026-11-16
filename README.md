@@ -15,6 +15,9 @@ the campaign automation.
 
 ```
 README.md                    # this file; replaced at init by the campaign's own README
+LICENSE                      # this template's licence (AGPL-3.0); replaced at init by the
+                             #   text of the licence chosen in the wizard
+licenses/<spdx-id>.txt       # the text of each licence the wizard offers; removed at init
 CHANGELOG.md                 # changes to this template; removed at init
 config.example.yaml          # campaign config TEMPLATE (schema v3) — documented inline; removed at init
 config.yaml                  # written at campaign creation by the app (not in the template)
@@ -48,8 +51,9 @@ The Let's Encode app generates a campaign repo from this template, then commits 
 in one go — a filled-in `config.yaml` (shaped like `config.example.yaml`), one
 `sources/<piece-id>/score.mei` per piece (header filled from the config), the
 five tracking tables (tasks `encoding_required`, their validation subtasks
-`pending`, empty lock, history and comment tables) and the campaign's own
-README, and removes `CHANGELOG.md` and `config.example.yaml`.
+`pending`, empty lock, history and comment tables), the campaign's own
+README and, as `LICENSE`, the text of the licence chosen in the wizard, and
+removes `CHANGELOG.md`, `config.example.yaml` and `licenses/`.
 Each facsimile piece opens with pre-tasks chained by the `depends_on` column:
 a measure correction (a layout correction for the OMR preparations), an
 alignment when the piece starts from an uploaded encoding, then a score setup,
@@ -69,3 +73,10 @@ cell-level pull-request diffs and trivial machine parsing). The schema, the
 column meanings, and the validation-cell encoding are defined in
 `src/lib/campaign-init.ts` and `src/lib/campaign-tables.ts` of
 `lets-encode/lets-encode`.
+
+## Licence
+
+The template's own files are licensed under the GNU Affero General Public
+License version 3 (`LICENSE`). A campaign's encodings are published under the
+licence chosen in the wizard, whose text replaces `LICENSE` in the campaign
+repository.
