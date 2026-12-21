@@ -70,16 +70,23 @@ pieces:
       composer: ""
 
 # --- Fragmentation -----------------------------------------------------------
-# How the campaign is divided into tasks: one group of tasks per piece. A
-# piece opens with a measure-correction pre-task (a layout correction for
-# 'omr-instruments'), an alignment pre-task when `encoding` is set, and a
-# score-setup pre-task (none for 'omr-instruments'), each depending on the one
-# before, and gets one encoding task per covered page, each depending on the
-# last pre-task. Only 'by-piece' is implemented. `division` says how a piece's
-# encoding is divided: only "page" (one task per page) is implemented.
+# How the campaign is divided into tasks: one group of tasks per piece. Only
+# 'by-piece' is implemented. `division` says how a piece's encoding is divided:
+#   "page"     a piece opens with a measure-correction pre-task (a layout
+#              correction for 'omr-instruments'), an alignment pre-task when
+#              `encoding` is set, and a score-definition pre-task (none for
+#              'omr-instruments'), each depending on the one before, and gets
+#              one encoding task per covered page, each depending on the last
+#              pre-task.
+#   "segment"  a piece opens with a measure-correction pre-task and a
+#              segmentation pre-task; when the segmentation is accepted, each
+#              movement or section gets a repeats-and-endings pre-task, a
+#              score-definition pre-task where a score definition starts, and
+#              one encoding task. Every piece must be prepared by
+#              'measure-detection' without `encoding`.
 fragmentation:
   strategy: "by-piece"
-  division: "page"
+  division: "page"                            # 'page' | 'segment'
 
 # --- Validation --------------------------------------------------------------
 # IMPORTANT: validation here means human peer review — a SEPARATE step from

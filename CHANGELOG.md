@@ -6,6 +6,7 @@ parentheses.
 ## 2026-12-21
 
 - config.example.yaml and README describe one piece kind, two preparations and the division by page only.
+- config.example.yaml describes the division by segment.
 
 ## 2026-11-19
 
