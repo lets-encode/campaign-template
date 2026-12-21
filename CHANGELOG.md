@@ -3,6 +3,10 @@
 All notable changes to the campaign-template. Commit hashes are given in
 parentheses.
 
+## 2026-12-21
+
+- config.example.yaml and README describe one piece kind, two preparations and the division by page only.
+
 ## 2026-11-19
 
 - config.example.yaml describes fragmentation.division.
