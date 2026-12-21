@@ -54,11 +54,16 @@ five tracking tables (tasks `encoding_required`, their validation subtasks
 `pending`, empty lock, history and comment tables), the campaign's own
 README and, as `LICENSE`, the text of the licence chosen in the wizard, and
 removes `CHANGELOG.md`, `config.example.yaml` and `licenses/`.
-Each piece opens with pre-tasks chained by the `depends_on` column:
-a measure correction (a layout correction for the `omr-instruments`
-preparation), an alignment when the piece starts from an uploaded encoding,
-then a score setup, which the `omr-instruments` preparation leaves out. Its per-page encoding tasks
-depend on the last pre-task, so they unlock once the pre-tasks complete.
+Each piece opens with pre-tasks chained by the `depends_on` column.
+A campaign divided by segment, which the app creates when every piece is
+prepared by measure detection without an uploaded encoding, starts each piece
+with a measure correction and a segmentation; the tasks of each segment are
+added when the segmentation is accepted. A campaign divided by page starts
+each piece with a measure correction (a layout correction for the
+`omr-instruments` preparation), an alignment when the piece starts from an
+uploaded encoding, then a score setup, which the `omr-instruments` preparation
+leaves out. Its per-page encoding tasks depend on the last pre-task, so they
+unlock once the pre-tasks complete.
 From there, volunteers claim and submit work as pull requests; on each one
 `caller.yml` calls the campaign workflow in `lets-encode/lets-encode`, which
 checks out the central automation repo named in `config.yaml` and runs it,
