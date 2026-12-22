@@ -3,6 +3,10 @@
 All notable changes to the campaign-template. Commit hashes are given in
 parentheses.
 
+## 2026-12-22
+
+- config.example.yaml and the README describe the division by segment for pieces with an uploaded encoding.
+
 ## 2026-12-21
 
 - config.example.yaml and README describe one piece kind and two preparations.

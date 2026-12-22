@@ -56,9 +56,9 @@ README and, as `LICENSE`, the text of the licence chosen in the wizard, and
 removes `CHANGELOG.md`, `config.example.yaml` and `licenses/`.
 Each piece opens with pre-tasks chained by the `depends_on` column.
 A campaign divided by segment, which the app creates when every piece is
-prepared by measure detection without an uploaded encoding, starts each piece
-with a measure correction and a segmentation; the tasks of each segment are
-added when the segmentation is accepted. A campaign divided by page starts
+prepared by measure detection, starts each piece with a measure correction, an
+alignment when the piece starts from an uploaded encoding, and a segmentation;
+the tasks of each segment are added when the segmentation is accepted. A campaign divided by page starts
 each piece with a measure correction (a layout correction for the
 `omr-instruments` preparation), an alignment when the piece starts from an
 uploaded encoding, then a score setup, which the `omr-instruments` preparation
