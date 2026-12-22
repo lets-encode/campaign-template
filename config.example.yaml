@@ -41,6 +41,9 @@ source:
   images:
     - "sources/img/01.jpg"
     - "sources/img/02.jpg"
+  # iiif:                                     # optional: per image, the address of the IIIF image it was fetched from; "" for an uploaded one
+  #   - "https://iiif.example.org/image/1"
+  #   - ""
   header:
     title: "REPLACE ME — source title"
     composer: ""

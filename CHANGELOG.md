@@ -6,6 +6,7 @@ parentheses.
 ## 2026-12-22
 
 - config.example.yaml and the README describe the division by segment for pieces with an uploaded encoding.
+- config.example.yaml describes source.iiif.
 
 ## 2026-12-21
 
