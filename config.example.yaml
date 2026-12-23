@@ -82,15 +82,15 @@ pieces:
 #              one encoding task per covered page, each depending on the last
 #              pre-task.
 #   "segment"  a piece opens with a measure-correction pre-task, an alignment
-#              pre-task when `encoding` is set, and a segmentation pre-task,
-#              each depending on the one before; when the segmentation is accepted, each
-#              movement or section gets a repeats-and-endings pre-task, a
-#              score-definition pre-task where a score definition starts, and
-#              one encoding task. Every piece must be prepared by
-#              'measure-detection'.
+#              pre-task when `encoding` is set, a segmentation pre-task and,
+#              for 'omr-instruments', a staff-layout and a staff-naming
+#              pre-task, each depending on the one before; when the
+#              segmentation is accepted, the piece gets a repeats-and-endings
+#              and a score-definition pre-task, and each movement or section
+#              one encoding task that depends on both.
 fragmentation:
   strategy: "by-piece"
-  division: "page"                            # 'page' | 'segment'
+  division: "segment"                         # 'page' | 'segment'
 
 # --- Validation --------------------------------------------------------------
 # IMPORTANT: validation here means human peer review — a SEPARATE step from

@@ -25,13 +25,14 @@ sources/
   img/                       # the source's committed page images (facsimile campaigns)
   <piece-id>/score.mei       # one MEI per piece, written at init (not in the template)
   <piece-id>/layout.json     # OMR-prepared pieces: the layout model's raw output per page,
-                             #   written with the layout correction; NOT corrected
+                             #   written with the measure correction; NOT corrected
   <piece-id>/layout-corrected.json
                              # OMR-prepared pieces: the corrected measure, staff and
-                             #   grand-staff boxes, written with the layout correction;
+                             #   grand-staff boxes and the instruments named, written with
+                             #   the measure correction, the staff layout and the staff naming;
                              #   score.mei holds the measure zones grown by a margin
-  <piece-id>/omr.xml         # OMR-prepared pieces: every staff's transcription and label,
-                             #   written with the score setup; the page drafts are made from it
+  <piece-id>/omr.xml         # OMR-prepared pieces: every staff's transcription, written with
+                             #   the staff naming; the drafts are made from it
 tracking/                    # five tables keyed by (task_id, subtask_id) —
   task.csv                   #   task/subtask definitions (fragment, locator, gates, depends_on)
   state.csv                  #   live status + validation cells
@@ -55,15 +56,16 @@ five tracking tables (tasks `encoding_required`, their validation subtasks
 README and, as `LICENSE`, the text of the licence chosen in the wizard, and
 removes `CHANGELOG.md`, `config.example.yaml` and `licenses/`.
 Each piece opens with pre-tasks chained by the `depends_on` column.
-A campaign divided by segment, which the app creates when every piece is
-prepared by measure detection, starts each piece with a measure correction, an
-alignment when the piece starts from an uploaded encoding, and a segmentation;
-the tasks of each segment are added when the segmentation is accepted. A campaign divided by page starts
-each piece with a measure correction (a layout correction for the
-`omr-instruments` preparation), an alignment when the piece starts from an
-uploaded encoding, then a score setup, which the `omr-instruments` preparation
-leaves out. Its per-page encoding tasks depend on the last pre-task, so they
-unlock once the pre-tasks complete.
+A campaign divided by segment, as the app creates it, starts each piece with a
+measure correction, an alignment when the piece starts from an uploaded
+encoding, a segmentation and, for the `omr-instruments` preparation, a staff
+layout and a staff naming. When the segmentation is accepted, the piece gets a
+repeats and endings task, a score definition task and one encoding task per
+segment. A campaign divided by page starts each piece with a measure correction
+(a layout correction for the `omr-instruments` preparation), an alignment when
+the piece starts from an uploaded encoding, then a score setup, which the
+`omr-instruments` preparation leaves out. Its per-page encoding tasks depend on
+the last pre-task, so they unlock once the pre-tasks complete.
 From there, volunteers claim and submit work as pull requests; on each one
 `caller.yml` calls the campaign workflow in `lets-encode/lets-encode`, which
 checks out the central automation repo named in `config.yaml` and runs it,
