@@ -59,6 +59,12 @@ source:
 # (surface = 1-based page number, matching the page's <pb>).
 # Piece paths must be distinct: the coordinator resolves a submission by its
 # fragment path alone.
+# A piece opens with a measure-correction pre-task, an alignment pre-task when
+# `encoding` is set, a segmentation pre-task and, for 'omr-instruments', a
+# staff-layout and a staff-naming pre-task, each depending on the one before.
+# When the segmentation is accepted, the piece gets a repeats-and-endings and a
+# score-definition pre-task, and each movement or section one encoding task that
+# depends on both.
 pieces:
   - id: "piece-1"
     kind: "facsimile"
@@ -71,26 +77,6 @@ pieces:
     header:
       title: "REPLACE ME — piece title"
       composer: ""
-
-# --- Fragmentation -----------------------------------------------------------
-# How the campaign is divided into tasks: one group of tasks per piece. Only
-# 'by-piece' is implemented. `division` says how a piece's encoding is divided:
-#   "page"     a piece opens with a measure-correction pre-task (a layout
-#              correction for 'omr-instruments'), an alignment pre-task when
-#              `encoding` is set, and a score-definition pre-task (none for
-#              'omr-instruments'), each depending on the one before, and gets
-#              one encoding task per covered page, each depending on the last
-#              pre-task.
-#   "segment"  a piece opens with a measure-correction pre-task, an alignment
-#              pre-task when `encoding` is set, a segmentation pre-task and,
-#              for 'omr-instruments', a staff-layout and a staff-naming
-#              pre-task, each depending on the one before; when the
-#              segmentation is accepted, the piece gets a repeats-and-endings
-#              and a score-definition pre-task, and each movement or section
-#              one encoding task that depends on both.
-fragmentation:
-  strategy: "by-piece"
-  division: "segment"                         # 'page' | 'segment'
 
 # --- Validation --------------------------------------------------------------
 # IMPORTANT: validation here means human peer review — a SEPARATE step from

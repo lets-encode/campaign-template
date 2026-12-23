@@ -5,7 +5,7 @@ parentheses.
 
 ## 2026-12-23
 
-- The README and config.example.yaml describe the current division by segment.
+- The README and config.example.yaml describe the division by segment as the only one.
 
 ## 2026-12-22
 
