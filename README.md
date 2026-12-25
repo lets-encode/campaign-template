@@ -3,7 +3,7 @@
 This is the **template repository** every campaign is stamped from (via GitHub's
 "create a repository from a template"). A copy of it becomes one crowd-encoding
 campaign: it holds the score sources, the campaign configuration, five
-machine-maintained tracking tables, and one generic caller workflow that runs
+machine-maintained tracking tables, and two generic caller workflows that run
 the campaign automation.
 
 > You normally don't touch these files by hand. The Let's Encode app fills
@@ -41,9 +41,10 @@ tracking/                    # five tables keyed by (task_id, subtask_id) —
   comment.csv                #   comments on tasks and the campaign (threaded, resolvable)
                              # generated at init & maintained by the automation
 .github/workflows/
-  caller.yml                 # triggers only — calls the campaign workflow in
-                             # lets-encode/lets-encode, which runs the automation
+  caller.yml                 # triggers only: pull requests — calls the campaign workflow
+                             # in lets-encode/lets-encode, which runs the automation
                              # named in config.yaml
+  maintenance.yml            # triggers only: the hourly clean-up — calls the same workflow
 ```
 
 ## Lifecycle in one paragraph
@@ -65,8 +66,11 @@ From there, volunteers claim and submit work as pull requests; on each one
 `caller.yml` calls the campaign workflow in `lets-encode/lets-encode`, which
 checks out the central automation repo named in `config.yaml` and runs it,
 and that coordinator validates the contribution, mutates the tables with its
-own commit, and closes the PR. A run of the same workflow scheduled hourly
-reaps stale locks; GitHub may delay a scheduled run by hours.
+own commit, and closes the PR. `maintenance.yml` calls the same workflow
+hourly; that run releases expired claims and processes pull requests whose own
+run failed or never started. GitHub may delay a scheduled run by hours, and
+disables a workflow file with a schedule after 60 days without activity in the
+repository. `caller.yml` therefore has no schedule.
 
 ## File formats
 

@@ -24,9 +24,9 @@ campaign:
 
 # --- Automation --------------------------------------------------------------
 # Where the campaign's coordination logic lives. The campaign workflow that
-# .github/workflows/caller.yml calls reads this block from the BASE branch on
-# every run, checks out that repository at `ref`, and runs `path`. Upgrading a live
-# campaign is a one-line edit of `ref`.
+# .github/workflows/caller.yml and maintenance.yml call reads this block from
+# the BASE branch on every run, checks out that repository at `ref`, and runs
+# `path`. Upgrading a live campaign is a one-line edit of `ref`.
 automation:
   central_repository: "lets-encode/lets-encode" # owner/repo of the central automation code
   ref: "main"                                   # branch of the instance that created the campaign; pin to a commit SHA for production releases

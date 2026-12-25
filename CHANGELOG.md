@@ -3,6 +3,10 @@
 All notable changes to the campaign-template. Commit hashes are given in
 parentheses.
 
+## 2026-12-25
+
+- The hourly clean-up has a workflow file of its own.
+
 ## 2026-12-23
 
 - The README and config.example.yaml describe the division by segment as the only one.
